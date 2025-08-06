@@ -1,0 +1,69 @@
+{#{{ dump(swag_shop_finder) }}#}
+<div class="col-md-4 footer-column js-footer-column">
+    <div class="footer-column-headline footer-headline js-footer-column-headline js-collapse-footer-column-trigger"
+         id="collapseOurShopsTitle"
+         role="listitem">
+
+        {{ 'swag_shop_finder.footerTitle'|trans }}
+
+        <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOurShops"
+                aria-controls="collapseOurShops"
+                aria-expanded="false"
+                aria-labelledby="collapseOurShopsTitle">
+
+            {% sw_icon 'plus' style { class: 'footer-plus' } %}
+            {% sw_icon 'minus' style { class: 'footer-minus' } %}
+        </button>
+    </div>
+
+    <div id="collapseOurShops"
+         class="footer-column-content collapse js-footer-column-content"
+         aria-labelledby="collapseOurShopsTitle"
+         role="listitem">
+
+        <ul>
+            {% for shop in swag_shop_finder.elements %}
+                <li><a href="#" data-bs-toggle="modal" data-bs-target="#shop-{{ shop.id }}">{{ shop.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% for shop in swag_shop_finder.elements %}
+    <div class="modal fade" id="shop-{{ shop.id }}" tabindex="-1" aria-labelledby="modalLabel-{{ shop.id }}" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel-{{ shop.id }}">{{ shop.name }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        {{ shop.name }} <br>
+                        {{ shop.street }} <br>
+                        {{ shop.postCode }} {{ shop.city }} <br>
+                        {{ shop.country.name }}<br>
+                        {% if shop.telephone %}
+                            {{ 'swag_shop_finder.phone'|trans}}
+                            {{ shop.telephone }}<br>
+                        {% endif %}
+                        {% if shop.url %}
+                            {{ 'swag_shop_finder.website'|trans}}
+                            {{ shop.url }}<br>
+                        {% endif %}
+
+                        {% if shop.openTimes %}
+                            Open Times:{{ shop.OpenTimes }}<br>
+                        {% endif %}
+
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}
